@@ -1,0 +1,228 @@
+:root {
+    --bg-color: #87CEEB;
+    /* Sky Blue */
+    /* Sky Blue */
+    --text-color: #4a4a4a;
+    --calculator-bg: rgba(255, 255, 255, 0.9);
+    --display-bg: #f3f6fa;
+    --button-bg: #ffffff;
+    --button-shadow-light: #ffffff;
+    --button-shadow-dark: #b8c9dd;
+    --accent-color: #6d5dfc;
+    --accent-hover: #5b4ddb;
+    --warning-color: #ff6b6b;
+    --font-family: 'Outfit', sans-serif;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1e1e2e;
+    --text-color: #cdd6f4;
+    --calculator-bg: #262939;
+    /* slightly distinct from bg */
+    --display-bg: #181926;
+    --button-bg: #2e3245;
+    /* lighter than display */
+    --button-shadow-light: #373b52;
+    --button-shadow-dark: #1b1d29;
+    --accent-color: #89b4fa;
+    --accent-hover: #74c7ec;
+    --warning-color: #f38ba8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.calculator {
+    background-color: var(--calculator-bg);
+    /* Simple floral pattern using radial gradients */
+    background-image:
+        radial-gradient(circle at 50% 50%, #ffc0cb 10%, transparent 11%),
+        radial-gradient(circle at 0% 0%, #ffb6c1 10%, transparent 11%),
+        radial-gradient(circle at 100% 0%, #ffb6c1 10%, transparent 11%),
+        radial-gradient(circle at 100% 100%, #ffb6c1 10%, transparent 11%),
+        radial-gradient(circle at 0% 100%, #ffb6c1 10%, transparent 11%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+
+    border-radius: 30px;
+    padding: 25px;
+    box-shadow:
+        9px 9px 16px rgba(0, 0, 0, 0.1),
+        -9px -9px 16px rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    /* neumorphic button style disabled for simple toggle, using icon swap */
+}
+
+/* Hide/Show icons based on theme */
+[data-theme="light"] .sun-icon {
+    display: block;
+}
+
+[data-theme="light"] .moon-icon {
+    display: none;
+}
+
+[data-theme="dark"] .sun-icon {
+    display: none;
+}
+
+[data-theme="dark"] .moon-icon {
+    display: block;
+}
+
+.display {
+    background-color: var(--display-bg);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: right;
+    margin-bottom: 25px;
+    box-shadow: inset 5px 5px 10px var(--button-shadow-dark),
+        inset -5px -5px 10px var(--button-shadow-light);
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    word-break: break-all;
+    word-wrap: break-word;
+}
+
+.previous-operand {
+    font-size: 1rem;
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-bottom: 5px;
+    min-height: 1.2rem;
+}
+
+.current-operand {
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+button {
+    cursor: pointer;
+    font-size: 1.25rem;
+    border: none;
+    outline: none;
+    background-color: var(--button-bg);
+    color: var(--text-color);
+    border-radius: 15px;
+    height: 60px;
+    box-shadow:
+        6px 6px 10px var(--button-shadow-dark),
+        -6px -6px 10px var(--button-shadow-light);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+button:active {
+    box-shadow: inset 4px 4px 8px var(--button-shadow-dark),
+        inset -4px -4px 8px var(--button-shadow-light);
+}
+
+button:hover {
+    color: var(--accent-color);
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+.operator-btn {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.equals-btn {
+    background-color: var(--accent-color);
+    color: #fff;
+    box-shadow:
+        6px 6px 10px rgba(109, 93, 252, 0.3),
+        -6px -6px 10px var(--button-shadow-light);
+}
+
+/* Fix text color for equals button on hover */
+.equals-btn:hover {
+    color: #fff;
+    background-color: var(--accent-hover);
+}
+
+.warning {
+    color: var(--warning-color);
+}
+
+/* Dark mode specific override for equals button shadow if needed */
+[data-theme="dark"] .equals-btn {
+    box-shadow:
+        6px 6px 10px rgba(0, 0, 0, 0.3),
+        -6px -6px 10px rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 350px) {
+    .current-operand {
+        font-size: 2rem;
+    }
+
+    button {
+        height: 50px;
+        font-size: 1.1rem;
+    }
+
+    .display {
+        padding: 15px;
+    }
+}
